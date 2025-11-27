@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>あなたの投稿一覧</h2>
+
+    {% for strategy in strategies %}
+        <div class="card mb-3">
+            <div class="card-body">
+                {% if strategy.game.image %}
+                    <img src="{{ strategy.game.image.url }}" 
+                         alt="{{ strategy.game.name }}" 
+                         class="img-thumbnail me-3"
+                         style="width:120px; height:auto;">
+                {% endif %}
+                <h4>
+                    <a href="{% url 'seisakuapp:detail' strategy.pk %}">
+                        {{ strategy.title }}
+                    </a>
+                    <a href="{% url 'seisakuapp:strategy_delete' strategy.id %}" class="btn btn-danger btn-sm">削除</a>
+                </h4>
+                <small class="text-muted">{{ strategy.posted_at }}</small>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

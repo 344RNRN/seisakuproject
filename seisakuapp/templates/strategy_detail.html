@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>
+        {% if strategy.game.image %}
+            <img src="{{ strategy.game.image.url }}" alt="{{ strategy.game.name }}" style="height: 120px; margin-right: 20px;">
+        {% endif %}
+
+        {{ strategy.title }}
+    </h2>
+    <p>
+        👍 いいね数：{{ strategy.like_count }}
+    </p>
+
+    
+    <a href="{% url 'seisakuapp:like_strategy' strategy.id %}" class="btn btn-outline-primary">
+        👍 いいね
+    </a>
+    <p class="text-muted">{{ strategy.created_at }} / {{ strategy.user }}</p>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <p>{{ strategy.content|linebreaksbr }}</p>
+
+            {% if strategy.image %}
+                <img src="{{ strategy.image.url }}" class="img-fluid mt-3">
+            {% endif %}
+        </div>
+    </div>
+    {% if request.user == strategy.user %}
+        <a href="{% url 'seisakuapp:strategy_delete' strategy.pk %}" class="btn btn-danger mt-3">削除</a>
+    {% endif %}
+
+    <a href="{% url 'seisakuapp:list' %}" class="btn btn-secondary mt-3">一覧へ戻る</a>
+</div>
+{% endblock %}

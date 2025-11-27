@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}ホーム{% endblock %}
+
+{% block content %}
+
+<h1>ホーム</h1>
+<p>攻略サイトのトップページです。</p>
+
+<h2>ゲーム一覧</h2>
+
+<div style="
+    display:grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap:30px; 
+    width:100%;
+    max-width:950px;
+">
+    {% for game in games %}
+        <div style="text-align:center;">
+            {% if game.image %}
+                <img src="{{ game.image.url }}" alt="{{ game.name }}" style="width:100%; height:auto;">
+            {% endif %}
+            <p>{{ game.name }}</p>
+        </div>
+    {% endfor %}
+</div>
+
+
+
+{% endblock %}
