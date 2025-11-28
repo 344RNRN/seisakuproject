@@ -45,6 +45,7 @@ class StrategyCreateView(CreateView):
         strategy.save()
         return super().form_valid(form)
     
+@method_decorator(login_required, name='dispatch')
 class MyStrategyListView(ListView):
     model = Strategy
     template_name = "strategy_mypage.html"
